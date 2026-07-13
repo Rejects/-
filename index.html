@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>飞行棋</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- 大厅视图 -->
+  <div id="lobby" class="view">
+    <h1>✈️ 飞行棋</h1>
+    <div id="lobby-actions">
+      <div id="create-area">
+        <button id="btn-create" class="btn primary">创建房间</button>
+      </div>
+      <div class="divider"><span>或</span></div>
+      <div id="join-area">
+        <input id="room-input" type="text" placeholder="房间号" maxlength="8">
+        <input id="name-input" type="text" placeholder="你的昵称" maxlength="10">
+        <button id="btn-join" class="btn">加入房间</button>
+      </div>
+    </div>
+    <div id="lobby-waiting" class="hidden">
+      <div class="room-box">
+        <p class="room-label">房间号</p>
+        <p id="room-code" class="room-code"></p>
+        <p class="room-hint">把房间号发给朋友，他们来加入</p>
+      </div>
+      <p class="players-label">玩家列表（<span id="player-count">0</span>/4）</p>
+      <ul id="player-list"></ul>
+      <button id="btn-start" class="btn primary hidden">开始游戏</button>
+    </div>
+    <div id="lobby-error" class="error hidden"></div>
+  </div>
+
+  <!-- 对局视图 -->
+  <div id="game" class="view hidden">
+    <canvas id="board"></canvas>
+    <div id="sidebar">
+      <div id="turn-info" class="turn-info"></div>
+      <div id="dice-area" class="dice-area">
+        <div id="dice-display" class="dice-display hidden"></div>
+        <button id="btn-roll" class="btn primary hidden">🎲 掷骰子</button>
+        <div id="plane-select" class="hidden">
+          <p>选择飞机移动</p>
+          <div id="plane-buttons"></div>
+        </div>
+      </div>
+      <div id="game-players" class="game-players"></div>
+      <div id="game-events" class="game-events"></div>
+    </div>
+  </div>
+
+</div>
+
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
